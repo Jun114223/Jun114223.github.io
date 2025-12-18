@@ -1,11 +1,140 @@
-<!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <title>我的網頁</title>
-    <link rel="icon" href="icom.png">
-  </head>
-  <body>
-  33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333  
-  </body>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>趣味心理測驗（GitHub Pages 版）</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; padding: 20px; font-size: 18px; max-width: 700px; margin: auto; }
+    .question { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+    .option { margin: 8px 0; }
+    button { margin-top: 14px; padding: 10px 18px; font-size: 18px; cursor: pointer; }
+    .result { margin-top: 20px; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <h1>趣味心理測驗</h1>
+  <div id="app" aria-live="polite"></div>
+
+  <script>
+    // Simple standalone HTML+JS quiz app (fully GitHub Pages compatible)
+    (function(){
+      let step = 1;
+      let score = 0;
+
+      function render() {
+        const app = document.getElementById('app');
+
+        if (step === 1) {
+          app.innerHTML =
+            '<div class="question">當你看到一位老奶奶在過馬路時，你會?</div>' +
+            '<div class="option"><label><input type="radio" name="a1" value="5"> 直接走過去</label></div>' +
+            '<div class="option"><label><input type="radio" name="a1" value="1"> 嘗試把老奶奶當作移動載具</label></div>' +
+            '<div class="option"><label><input type="radio" name="a1" value="7"> 扶老奶奶過馬路</label></div>' +
+            '<div class="option"><label><input type="radio" name="a1" value="3"> 跟在老奶奶身後距離約30公分過馬路</label></div>' +
+            '<button id="nextBtn">提交</button>';
+
+          document.getElementById('nextBtn').onclick = function(){ next('a1'); };
+          return;
+        }
+
+        if (step === 2) {
+          app.innerHTML =
+            '<div class="question">如果你在路上看到有人摔得四腳朝天，你會?</div>' +
+            '<div class="option"><label><input type="radio" name="a2" value="5"> 直接路過</label></div>' +
+            '<div class="option"><label><input type="radio" name="a2" value="7"> 把摔倒的人扶起來</label></div>' +
+            '<div class="option"><label><input type="radio" name="a2" value="3"> 在旁邊笑他</label></div>' +
+            '<div class="option"><label><input type="radio" name="a2" value="1"> 與他一起躺下</label></div>' +
+            '<button id="nextBtn">提交</button>';
+
+          document.getElementById('nextBtn').onclick = function(){ next('a2'); };
+          return;
+        }
+
+        if (step === 3) {
+          app.innerHTML =
+            '<div class="question">如果你的朋友彎腰撿東西，且起身時頭很容易撞到桌角，你會?</div>' +
+            '<div class="option"><label><input type="radio" name="a3" value="1"> 趁機騎在她背上</label></div>' +
+            '<div class="option"><label><input type="radio" name="a3" value="5"> 根本沒注意到</label></div>' +
+            '<div class="option"><label><input type="radio" name="a3" value="7"> 扶助桌腳避免他撞到</label></div>' +
+            '<div class="option"><label><input type="radio" name="a3" value="3"> 等待他撞上並大聲嘲笑</label></div>' +
+            '<button id="nextBtn">提交</button>';
+
+          document.getElementById('nextBtn').onclick = function(){ next('a3'); };
+          return;
+        }
+
+        if (step === 4) {
+          app.innerHTML =
+            '<div class="question">你坐在捷運上，你腳痛，但沒有痛到站不起來，這時捷運上來一位老人，但周圍都沒有座位時，你會?</div>' +
+            '<div class="option"><label><input type="radio" name="a4" value="7"> 忍痛讓座</label></div>' +
+            '<div class="option"><label><input type="radio" name="a4" value="3"> 叫旁邊的人讓座給老人</label></div>' +
+            '<div class="option"><label><input type="radio" name="a4" value="1"> 先起身讓老人坐下，再坐在老人腿上</label></div>' +
+            '<div class="option"><label><input type="radio" name="a4" value="5"> 無視老人</label></div>' +
+            '<button id="nextBtn">提交</button>';
+
+          document.getElementById('nextBtn').onclick = function(){ next('a4'); };
+          return;
+        }
+
+        if (step === 5) {
+          app.innerHTML =
+            '<div class="question">你在路上看到一個迷路的可愛小孩，這個小孩看起來快哭了，你會?</div>' +
+            '<div class="option"><label><input type="radio" name="a5" value="3"> 走過去跟他說你家人不要你了</label></div>' +
+            '<div class="option"><label><input type="radio" name="a5" value="5"> 直接路過</label></div>' +
+            '<div class="option"><label><input type="radio" name="a5" value="7"> 安撫小孩，並幫助他找到家人</label></div>' +
+            '<div class="option"><label><input type="radio" name="a5" value="1"> 把小孩帶回家</label></div>' +
+            '<button id="finishBtn">提交</button>';
+
+          document.getElementById('finishBtn').onclick = function(){ finish('a5'); };
+          return;
+        }
+
+        if (step === 6) {
+          let result = '';
+          if (score < 8) result = '非人哉';
+          else if (score >= 8 && score <= 18) result = '賤人';
+          else if (score >= 19 && score <= 29) result = '冷漠的正常人';
+          else if (score >= 30 && score <= 35) result = '好心人';
+          else result = '正常人';
+
+          app.innerHTML =
+            '<div class="result">' +
+            '<h2>測驗結果</h2>' +
+            '<p>總分：' + score + '</p>' +
+            '<p>判定：' + result + '</p>' +
+            '<button id="restartBtn">重新開始</button>' +
+            '</div>';
+
+          document.getElementById('restartBtn').onclick = restart;
+          return;
+        }
+      }
+
+      function next(name) {
+        const pick = document.querySelector('input[name=\"' + name + '\"]:checked');
+        if (!pick) { alert('請選擇一個答案'); return; }
+        score += parseInt(pick.value, 10);
+        step += 1;
+        render();
+      }
+
+      function finish(name) {
+        const pick = document.querySelector('input[name=\"' + name + '\"]:checked');
+        if (!pick) { alert('請選擇一個答案'); return; }
+        score += parseInt(pick.value, 10);
+        step = 6;
+        render();
+      }
+
+      function restart() {
+        step = 1;
+        score = 0;
+        render();
+      }
+
+      render();
+    })();
+  </script>
+</body>
 </html>
